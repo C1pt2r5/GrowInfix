@@ -1,0 +1,11 @@
+{
+  "title": "Rust Embedded HAL for STM32",
+  "description": "A hardware abstraction layer for STM32 microcontrollers written in Rust, providing type-safe register access and peripheral drivers.",
+  "longDescription": "<p>This project implements a comprehensive HAL for STM32F4 series microcontrollers using Rust's type system to ensure memory safety and correct hardware usage at compile time.</p><p>Features include:</p><ul><li>Type-safe GPIO with pin state tracking</li><li>DMA-safe buffer management</li><li>Async/await support with embassy</li><li>Comprehensive peripheral coverage (USART, SPI, I2C, ADC, Timers)</li><li>Clock configuration with compile-time validation</li></ul>",
+  "tech": ["Rust", "STM32", "Embedded", "RTOS", "HAL"],
+  "github": "https://github.com/yourusername/stm32-hal",
+  "featured": true,
+  "thumbnail": "/images/projects/stm32-hal.jpg",
+  "startDate": "2023-06-01",
+  "endDate": "2024-01-15"
+}

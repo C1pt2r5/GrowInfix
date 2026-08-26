@@ -1,0 +1,11 @@
+{
+  "title": "VADT - Vulnerability Assessment & Detection Toolkit",
+  "description": "Full-stack cybersecurity tool for real-time process monitoring, threat detection with MITRE ATT&CK tagging, email/Splunk alerts, and data visualization using React, Flask, and MongoDB.",
+  "longDescription": "<p><strong>VADT (Vulnerability Assessment & Detection Toolkit)</strong> is a comprehensive cybersecurity platform designed for real-time threat detection and monitoring. It combines a Flask-based backend API with a React frontend dashboard to provide security teams with actionable intelligence.</p><h3>Key Capabilities</h3><ul><li><strong>Real-time Process Monitoring:</strong> Continuously monitors system processes for suspicious behavior patterns</li><li><strong>MITRE ATT&CK Integration:</strong> Automatically categorizes detected threats using the MITRE ATT&CK framework with TTP (Tactics, Techniques, and Procedures) mapping</li><li><strong>Multi-channel Alerting:</strong> Supports email notifications via SMTP and Splunk integration via HTTP Event Collector</li><li><strong>Data Visualization:</strong> Interactive dashboard with attack type distribution, severity heatmaps, and timeline views</li><li><strong>Flexible Deployment:</strong> Docker support for containerized deployment with MongoDB backend storage</li></ul><h3>Technical Architecture</h3><p>The system follows a modular architecture with separate detector, exporter, and API components. The detector engine analyzes process behavior in real-time, while the exporter handles data persistence to MongoDB and CSV exports for compliance reporting.</p>",
+  "tech": ["React", "Flask", "Python", "MongoDB", "MITRE ATT&CK", "Docker", "JavaScript"],
+  "github": "https://github.com/vaibhav-kuma/VADT",
+  "featured": true,
+  "thumbnail": "/images/projects/vadet.jpg",
+  "startDate": "2024-01-15",
+  "endDate": "2024-06-01"
+}

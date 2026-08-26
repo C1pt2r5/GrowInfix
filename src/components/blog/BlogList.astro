@@ -1,0 +1,22 @@
+---
+import BlogCard from './BlogCard.astro';
+
+interface Props {
+  posts: any[];
+  class?: string;
+}
+
+const { posts, class: className = '' } = Astro.props;
+---
+
+<div class={`blog-list grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${className}`} role="list">
+  {posts.map((post) => (
+    <BlogCard post={post} />
+  ))}
+</div>
+
+{posts.length === 0 && (
+  <div class="text-center py-12">
+    <p class="text-[var(--editor-comment)]">No posts found.</p>
+  </div>
+)}

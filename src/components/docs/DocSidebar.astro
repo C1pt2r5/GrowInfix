@@ -1,0 +1,44 @@
+---
+interface Props {
+  items: { title: string; href: string; children?: { title: string; href: string }[]; active?: boolean }[];
+  class?: string;
+}
+
+const { items, class: className = '' } = Astro.props;
+---
+
+<nav class={`doc-sidebar ${className}`} aria-label="Documentation sidebar">
+  <ul class="space-y-1">
+    {items.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          class={`sidebar-link ${item.active ? 'active' : ''} ${item.children ? 'font-medium' : ''}`}
+          aria-current={item.active ? 'page' : undefined}
+        >
+          {item.title}
+          {item.children && (
+            <svg class="w-4 h-4 ml-auto transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          )}
+        </a>
+        {item.children && (
+          <ul class="mt-1 space-y-1 pl-4 border-l border-[var(--editor-border)]">
+            {item.children.map((child) => (
+              <li>
+                <a
+                  href={child.href}
+                  class={`sidebar-link text-sm ${child.active ? 'active' : ''}`}
+                  aria-current={child.active ? 'page' : undefined}
+                >
+                  {child.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
+</nav>

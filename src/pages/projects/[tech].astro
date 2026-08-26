@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import ProjectCard from '../../components/projects/ProjectCard.astro';
+import { getAllTechSlugs, getProjectsByTech } from '../../utils/content';
+import { siteConfig } from '../../config/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  const techSlugs = getAllTechSlugs(projects);
+  return techSlugs.map(({ slug }) => ({
+    params: { tech: slug },
+    props: { techSlug: slug },
+  }));
+}
+
+const { techSlug } = Astro.props;
+
+const allProjects = await getCollection('projects');
+const techEntry = getAllTechSlugs(allProjects).find(t => t.slug === techSlug);
+const tech = techEntry?.name || techSlug;
+const projects = getProjectsByTech(allProjects, tech);
+---
+
+<BaseLayout
+  title={`Projects using ${tech} | ${siteConfig.name}`}
+  description={`Projects built with ${tech}`}
+>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <header class="mb-12">
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--editor-fg)] mb-4">
+        Tech: {tech}
+      </h1>
+      <p class="text-[var(--editor-comment)]">
+        Showing {projects.length} project{projects.length !== 1 ? 's' : ''} using {tech}
+      </p>
+    </header>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+
+    {projects.length === 0 && (
+      <div class="text-center py-12">
+        <p class="text-[var(--editor-comment)]">No projects found.</p>
+      </div>
+    )}
+  </div>
+</BaseLayout>

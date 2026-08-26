@@ -1,0 +1,52 @@
+---
+import { formatDateShort } from '../../utils/date';
+import { formatReadingTime } from '../../utils/reading-time';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  post: any;
+  class?: string;
+}
+
+const { post, class: className = '' } = Astro.props;
+const { title, date, tags, description, readingTime, draft, cover } = post.data;
+const pubDate = formatDateShort(date);
+const readTime = readingTime ? formatReadingTime(readingTime) : '';
+---
+
+<article class={`blog-card card group ${className}`}>
+  {cover && (
+    <div class="blog-card-cover -mx-6 -mt-6 mb-4 rounded-t-xl overflow-hidden aspect-video">
+      <img src={cover} alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+    </div>
+  )}
+  <header class="mb-3">
+    <div class="flex items-center gap-2 text-sm text-[var(--editor-comment)] mb-2">
+      <time datetime={date.toISOString()}>{pubDate}</time>
+      {readTime && <span>· {readTime}</span>}
+      {draft && <span class="text-amber-500">Draft</span>}
+    </div>
+    <h2 class="text-xl font-semibold text-[var(--editor-fg)] group-hover:text-[var(--editor-accent)] transition-colors line-clamp-2">
+      <a href={post.url}>{title}</a>
+    </h2>
+  </header>
+  <p class="text-[var(--editor-comment)] text-sm mb-4 line-clamp-3">{description}</p>
+  <footer>
+    <div class="flex flex-wrap gap-1.5">
+      {tags.slice(0, 4).map((tag: string) => (
+        <Tag label={tag} href={`/blog/tags/${tag.toLowerCase()}`} />
+      ))}
+      {tags.length > 4 && <Tag label={`+${tags.length - 4}`} class="text-[var(--editor-comment)]" />}
+    </div>
+  </footer>
+</article>
+
+<style>
+  .blog-card {
+    @apply overflow-hidden;
+  }
+
+  .blog-card-cover img {
+    @apply transition-transform duration-300;
+  }
+</style>

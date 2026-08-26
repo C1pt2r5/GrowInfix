@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import BlogList from '../../../components/blog/BlogList.astro';
+import { getAllTags } from '../../../utils/content';
+import { siteConfig } from '../../../config/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const tags = getAllTags(posts.filter((p) => !p.data.draft));
+  return tags.map((tag) => ({
+    params: { tag: tag.toLowerCase() },
+    props: { tag },
+  }));
+}
+
+const { tag } = Astro.props;
+
+const allPosts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+const posts = allPosts.filter((post) =>
+  post.data.tags.map((t: string) => t.toLowerCase()).includes(tag)
+);
+---
+
+<BaseLayout
+  title={`Posts tagged "${tag}" | ${siteConfig.name}`}
+  description={`Posts tagged with "${tag}"`}
+>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <header class="mb-12">
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--editor-fg)] mb-4">
+        Tag: {tag}
+      </h1>
+      <p class="text-[var(--editor-comment)]">
+        Showing {posts.length} post{posts.length !== 1 ? 's' : ''} tagged with "{tag}"
+      </p>
+    </header>
+
+    <BlogList posts={posts} />
+  </div>
+</BaseLayout>

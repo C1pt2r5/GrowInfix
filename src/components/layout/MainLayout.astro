@@ -1,0 +1,71 @@
+---
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { siteConfig } from '../../config/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  children: any;
+  canonicalURL?: string;
+  ogImage?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  children,
+  canonicalURL,
+  ogImage = siteConfig.ogImage,
+  noIndex = false,
+} = Astro.props;
+
+const pageTitle = title === siteConfig.name ? title : `${title} | ${siteConfig.name}`;
+const url = canonicalURL || Astro.url.pathname;
+const fullUrl = new URL(url, siteConfig.url).toString();
+const ogImageUrl = ogImage ? new URL(ogImage, siteConfig.url).toString() : undefined;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={fullUrl} />
+    <link rel="alternate" type="application/rss+xml" title={siteConfig.name} href="/rss.xml" />
+
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={fullUrl} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="flex flex-col min-h-screen bg-[var(--editor-bg)] text-[var(--editor-fg)] antialiased">
+    <Header />
+    <main class="flex-1" id="main-content">
+      {children}
+    </main>
+    <Footer />
+    <script is:inline>
+      document.addEventListener('astro:after-swap', () => {
+        window.scrollTo(0, 0);
+      });
+    </script>
+  </body>
+</html>

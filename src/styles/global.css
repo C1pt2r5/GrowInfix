@@ -1,0 +1,207 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  :root {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[var(--editor-bg)] text-[var(--editor-fg)] transition-colors duration-300;
+  }
+
+  * {
+    @apply border-[var(--editor-border)];
+  }
+
+  ::selection {
+    @apply bg-[var(--editor-accent)] text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-[var(--editor-bg)];
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[var(--editor-border)] rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-[var(--editor-comment)];
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-16 sm:py-24;
+  }
+
+  .card {
+    @apply bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-6 transition-all duration-200 hover:shadow-lg hover:border-[var(--editor-accent)];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply btn bg-[var(--button-primary-bg)] text-[var(--button-primary-fg)] hover:opacity-90 focus:ring-[var(--editor-accent)];
+  }
+
+  .btn-secondary {
+    @apply btn bg-[var(--button-secondary-bg)] text-[var(--button-secondary-fg)] hover:bg-[var(--editor-border)] focus:ring-[var(--editor-border)];
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-[var(--editor-border)] focus:ring-[var(--editor-border)];
+  }
+
+  .input {
+    @apply w-full px-4 py-2 rounded-lg bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--editor-fg)] placeholder-[var(--editor-comment)] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--input-focus)] focus:border-transparent;
+  }
+
+  .link {
+    @apply text-[var(--editor-accent)] hover:underline transition-colors duration-200;
+  }
+
+  .tag {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--editor-border)] text-[var(--editor-fg)] transition-colors duration-200;
+  }
+
+  .code-block {
+    @apply relative overflow-x-auto rounded-lg bg-[var(--editor-bg)] border border-[var(--editor-border)] p-4 font-mono text-sm;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-[var(--editor-fg)] hover:bg-[var(--editor-border)] transition-colors duration-150;
+  }
+
+  .sidebar-link.active {
+    @apply bg-[var(--editor-accent)] text-white font-medium;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.4s ease-out;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+.prose {
+  @apply text-[var(--editor-fg)];
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  @apply text-[var(--editor-fg)] font-semibold;
+}
+
+.prose a {
+  @apply text-[var(--editor-accent)] no-underline hover:underline;
+}
+
+.prose code {
+  @apply bg-[var(--editor-border)] px-1.5 py-0.5 rounded text-sm font-mono;
+}
+
+.prose pre {
+  @apply bg-[var(--editor-bg)] border border-[var(--editor-border)] rounded-lg p-4 overflow-x-auto;
+}
+
+.prose pre code {
+  @apply bg-transparent p-0 text-sm;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-[var(--editor-accent)] pl-4 italic text-[var(--editor-comment)];
+}
+
+.prose img {
+  @apply rounded-lg shadow-lg;
+}
+
+.prose table {
+  @apply w-full border-collapse;
+}
+
+.prose th, .prose td {
+  @apply border border-[var(--editor-border)] px-4 py-2 text-left;
+}
+
+.prose th {
+  @apply bg-[var(--editor-border)] font-semibold;
+}
+
+.prose hr {
+  @apply border-[var(--editor-border)] my-8;
+}
+
+.prose ul, .prose ol {
+  @apply pl-6;
+}
+
+.prose li {
+  @apply my-1;
+}
+
+.prose kbd {
+  @apply bg-[var(--editor-border)] px-2 py-0.5 rounded text-xs font-mono border border-[var(--editor-border)];
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

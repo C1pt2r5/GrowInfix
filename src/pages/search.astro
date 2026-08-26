@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
+---
+
+<BaseLayout title="Search" description="Search the site">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-3xl">
+    <header class="mb-12 text-center">
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--editor-fg)] mb-4">Search</h1>
+      <p class="text-[var(--editor-comment)]">Find posts, projects, and documentation</p>
+    </header>
+
+    <div id="search" class="search-container">
+      <div class="search-input-wrapper">
+        <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search... (Press / to focus)"
+          class="search-input input"
+          autocomplete="off"
+          aria-label="Search"
+        />
+        <kbd class="search-shortcut" aria-hidden="true">/</kbd>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script is:inline>
+    async function initSearch() {
+      // Load Pagefind UI from the generated location
+      const pagefindScript = document.createElement('script');
+      pagefindScript.src = '/pagefind/pagefind-ui.js';
+      pagefindScript.onload = () => {
+        if (window.PagefindUI) {
+          window.PagefindUI.init({
+            element: '#search',
+            showSubResults: true,
+            showImages: false,
+            translations: {
+              placeholder: 'Search... (Press / to focus)',
+              zeroResults: 'No results found for "[SEARCH_TERM]"',
+              manyResults: 'Showing [COUNT] results for "[SEARCH_TERM]"',
+            },
+          });
+        }
+      };
+      document.head.appendChild(pagefindScript);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && !e.target.matches('input, textarea')) {
+          e.preventDefault();
+          document.getElementById('search-input')?.focus();
+        }
+      });
+    }
+
+    if (typeof window !== 'undefined') {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSearch);
+      } else {
+        initSearch();
+      }
+    }
+  </script>
+
+  <style>
+    .search-input-wrapper {
+      @apply relative max-w-2xl mx-auto;
+    }
+
+    .search-icon {
+      @apply absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--editor-comment)];
+    }
+
+    .search-input {
+      @apply pl-12 pr-12 py-3 text-lg;
+    }
+
+    .search-shortcut {
+      @apply absolute right-4 top-1/2 -translate-y-1/2 px-2 py-1 text-xs bg-[var(--editor-border)] rounded text-[var(--editor-comment)];
+    }
+
+    .search-results {
+      @apply mt-6;
+    }
+
+    .search-result {
+      @apply bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-6 transition-all duration-200 hover:shadow-lg hover:border-[var(--editor-accent)] p-4 mb-4;
+    }
+
+    .search-result-title {
+      @apply font-semibold text-[var(--editor-fg)] mb-1;
+    }
+
+    .search-result-excerpt {
+      @apply text-[var(--editor-comment)] text-sm;
+    }
+
+    .search-result-url {
+      @apply text-xs text-[var(--editor-accent)] mt-1 block;
+    }
+  </style>
+</BaseLayout>

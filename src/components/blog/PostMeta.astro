@@ -1,0 +1,38 @@
+---
+import { formatDateLong } from '../../utils/date';
+import { formatReadingTime } from '../../utils/reading-time';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  post: any;
+}
+
+const { post } = Astro.props;
+const { title, date, updated, tags, readingTime, draft, cover } = post.data;
+---
+
+<header class="post-meta mb-8 pb-8 border-b border-[var(--editor-border)]">
+  {cover && (
+    <div class="post-cover -mx-6 -mt-6 mb-6 rounded-xl overflow-hidden aspect-video sm:aspect-[16/9]">
+      <img src={cover} alt="" class="w-full h-full object-cover" />
+    </div>
+  )}
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-4">
+    <div>
+      {tags.length > 0 && (
+        <div class="flex flex-wrap gap-1.5 mb-3">
+          {tags.map((tag: string) => (
+            <Tag label={tag} href={`/blog/tags/${tag.toLowerCase()}`} />
+          ))}
+        </div>
+      )}
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--editor-fg)] leading-tight">{title}</h1>
+    </div>
+    <div class="flex items-center gap-4 text-sm text-[var(--editor-comment)] whitespace-nowrap">
+      <time datetime={date.toISOString()}>{formatDateLong(date)}</time>
+      {updated && <span>Updated {formatDateLong(updated)}</span>}
+      {readingTime && <span>· {formatReadingTime(readingTime)}</span>}
+      {draft && <span class="px-2 py-0.5 rounded text-xs bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200">Draft</span>}
+    </div>
+  </div>
+</header>

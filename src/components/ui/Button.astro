@@ -1,0 +1,62 @@
+---
+interface Props {
+  children: any;
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  disabled?: boolean;
+  class?: string;
+  type?: 'button' | 'submit' | 'reset';
+  onClick?: () => void;
+}
+
+const {
+  children,
+  href,
+  variant = 'primary',
+  size = 'md',
+  disabled = false,
+  class: className = '',
+  type = 'button',
+  onClick,
+} = Astro.props;
+
+const variantClasses = {
+  primary: 'btn-primary',
+  secondary: 'btn-secondary',
+  ghost: 'btn-ghost',
+};
+
+const sizeClasses = {
+  sm: 'px-3 py-1.5 text-sm',
+  md: 'px-4 py-2 text-base',
+  lg: 'px-6 py-3 text-lg',
+};
+---
+
+{href ? (
+  <a
+    href={href}
+    class={`btn ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+    aria-disabled={disabled}
+    tabindex={disabled ? -1 : undefined}
+  >
+    {children}
+  </a>
+) : (
+  <button
+    type={type}
+    class={`btn ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+    disabled={disabled}
+    onclick={onClick}
+  >
+    {children}
+  </button>
+)}
+
+<style>
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    @apply opacity-50 cursor-not-allowed;
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+interface Props {
+  children: any;
+  class?: string;
+  href?: string;
+  padded?: boolean;
+}
+
+const { children, class: className = '', href, padded = true } = Astro.props;
+---
+
+{href ? (
+  <a href={href} class={`card ${padded ? '' : 'p-0'} ${className}`}>
+    {children}
+  </a>
+) : (
+  <div class={`card ${padded ? '' : 'p-0'} ${className}`}>
+    {children}
+  </div>
+)}

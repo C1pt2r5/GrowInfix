@@ -1,0 +1,11 @@
+{
+  "title": "Signal Processing Library for Embedded",
+  "description": "A lightweight DSP library optimized for Cortex-M microcontrollers, implementing FFT, filters, and window functions.",
+  "longDescription": "<p>A no-std compatible digital signal processing library for embedded systems. Written in Rust with CMSIS-DSP compatibility layer.</p><p>Implementations:</p><ul><li>Radix-2 FFT (decimation in time)</li><li>FIR/IIR filters with fixed-point arithmetic</li><li>Window functions (Hamming, Hann, Blackman, Kaiser)</li><li>Goertzel algorithm for single-tone detection</li><li>Correlation and convolution</li></ul><p>Optimized for Cortex-M4/M7 with DSP instructions and Cortex-M33 with Helium.</p>",
+  "tech": ["Rust", "DSP", "Embedded", "Cortex-M", "no-std"],
+  "github": "https://github.com/yourusername/embedded-dsp",
+  "featured": false,
+  "thumbnail": "/images/projects/dsp-lib.jpg",
+  "startDate": "2024-01-01",
+  "endDate": "2024-06-01"
+}

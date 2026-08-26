@@ -1,0 +1,66 @@
+---
+import MainLayout from './BaseLayout.astro';
+import PostMeta from '../components/blog/PostMeta.astro';
+import TableOfContents from '../components/blog/TableOfContents.astro';
+import { generateToc, injectTocAnchors } from '../utils/toc';
+
+interface Props {
+  title: string;
+  description?: string;
+  post: any;
+  children: any;
+}
+
+const { title, description, post, children } = Astro.props;
+const { body, data } = post;
+const tocItems = generateToc(body);
+const contentWithAnchors = injectTocAnchors(body);
+---
+
+<MainLayout title={title} description={description} ogImage={data.cover}>
+  <article class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-4xl">
+    <PostMeta post={post} />
+    <div class="grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-8 prose prose-lg max-w-none">
+        <div class="post-content" set:html={contentWithAnchors} />
+      </div>
+      <aside class="lg:col-span-4">
+        <TableOfContents items={tocItems} />
+      </aside>
+    </div>
+
+    <nav class="post-navigation mt-12 pt-8 border-t border-[var(--editor-border)] flex justify-between" aria-label="Post navigation">
+      {post.prevPost && (
+        <a href={post.prevPost.url} class="text-sm text-[var(--editor-comment)] hover:text-[var(--editor-accent)] transition-colors flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <span>Previous: {post.prevPost.data.title}</span>
+        </a>
+      )}
+      {post.nextPost && (
+        <a href={post.nextPost.url} class="text-sm text-[var(--editor-comment)] hover:text-[var(--editor-accent)] transition-colors flex items-center gap-2 text-right">
+          <span>Next: {post.nextPost.data.title}</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      )}
+    </nav>
+
+    {post.relatedPosts && post.relatedPosts.length > 0 && (
+      <section class="related-posts mt-16">
+        <h2 class="text-xl font-semibold text-[var(--editor-fg)] mb-6">Related Posts</h2>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {post.relatedPosts.map((related: any) => (
+            <article class="card p-4">
+              <time class="text-xs text-[var(--editor-comment)] block mb-1">
+                {related.data.date instanceof Date ? related.data.date.toLocaleDateString() : new Date(related.data.date).toLocaleDateString()}
+              </time>
+              <h3 class="font-medium text-[var(--editor-fg)] mb-2 line-clamp-1">
+                <a href={related.url} class="hover:text-[var(--editor-accent)] transition-colors">{related.data.title}</a>
+              </h3>
+              <p class="text-sm text-[var(--editor-comment)] line-clamp-2">{related.data.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</MainLayout>

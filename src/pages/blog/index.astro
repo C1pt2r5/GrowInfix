@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import BlogList from '../../components/blog/BlogList.astro';
+import Tag from '../../components/ui/Tag.astro';
+import Button from '../../components/ui/Button.astro';
+import { getAllTags } from '../../utils/content';
+import { siteConfig } from '../../config/site';
+
+const allPosts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+const allTags = getAllTags(allPosts);
+const currentTag = Astro.params?.tag;
+const posts = currentTag
+  ? allPosts.filter((post) => post.data.tags.map((t: string) => t.toLowerCase()).includes(currentTag))
+  : allPosts;
+---
+
+<BaseLayout
+  title={currentTag ? `Posts tagged "${currentTag}" | ${siteConfig.name}` : `Blog | ${siteConfig.name}`}
+  description={currentTag ? `Posts tagged with "${currentTag}"` : siteConfig.description}
+>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <header class="mb-12">
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--editor-fg)] mb-4">
+        {currentTag ? `Tag: ${currentTag}` : 'Blog'}
+      </h1>
+      <p class="text-[var(--editor-comment)] max-w-2xl">
+        {currentTag
+          ? `Showing ${posts.length} post${posts.length !== 1 ? 's' : ''} tagged with "${currentTag}"`
+          : `Exploring engineering, software, and hardware through ${allPosts.length} articles`}
+      </p>
+    </header>
+
+    {!currentTag && allTags.length > 0 && (
+      <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter by tag">
+        <Button
+          variant={!currentTag ? 'primary' : 'ghost'}
+          href="/blog"
+          size="sm"
+          class="whitespace-nowrap"
+        >
+          All
+        </Button>
+        {allTags.map((tag) => (
+          <Button
+            variant={currentTag === tag.toLowerCase() ? 'primary' : 'ghost'}
+            href={`/blog/tags/${tag.toLowerCase()}`}
+            size="sm"
+            class="whitespace-nowrap"
+          >
+            {tag}
+          </Button>
+        ))}
+      </div>
+    )}
+
+    <BlogList posts={posts} />
+
+    {!currentTag && (
+      <nav class="mt-12" aria-label="Pagination">
+        <div class="flex items-center justify-center gap-2">
+          <Button variant="ghost" disabled>Previous</Button>
+          <Button variant="ghost" disabled>Next</Button>
+        </div>
+      </nav>
+    )}
+  </div>
+</BaseLayout>

@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import BlogCard from '../components/blog/BlogCard.astro';
+import ProjectCard from '../components/projects/ProjectCard.astro';
+import { getFeaturedProjects, getAllTech } from '../utils/content';
+import TypewriterText from '../components/animations/TypewriterText.astro';
+import BlinkingCursor from '../components/animations/BlinkingCursor.astro';
+import Button from '../components/ui/Button.astro';
+import { siteConfig } from '../config/site';
+
+const blogPosts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+
+const projects = await getCollection('projects');
+const featuredProjects = getFeaturedProjects(projects);
+const allTech = getAllTech(projects);
+
+const recentPosts = blogPosts.slice(0, 3);
+---
+
+<BaseLayout title={siteConfig.name} description={siteConfig.description}>
+  <section class="hero min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
+    <div class="container mx-auto max-w-4xl text-center">
+      <div class="mb-8 animate-fade-in">
+        <TypewriterText
+          text="// Engineering Student"
+          class="text-[var(--editor-comment)] text-lg font-mono mb-4"
+          speed={30}
+        />
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-[var(--editor-fg)] leading-tight mb-6">
+          <span class="relative">
+            Building
+            <BlinkingCursor />
+          </span>
+        </h1>
+        <p class="text-lg sm:text-xl text-[var(--editor-comment)] max-w-2xl mx-auto mb-10">
+          I write about embedded systems, software engineering, and hardware projects.
+          Welcome to my digital lab notebook.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Button href="/blog" size="lg">Read Blog</Button>
+          <Button href="/projects" variant="secondary" size="lg">View Projects</Button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-16 animate-slide-up">
+        <div class="card p-6 text-center">
+          <div class="text-3xl font-bold text-[var(--editor-accent)] mb-1">{blogPosts.length}</div>
+          <div class="text-sm text-[var(--editor-comment)]">Blog Posts</div>
+        </div>
+        <div class="card p-6 text-center">
+          <div class="text-3xl font-bold text-[var(--editor-accent)] mb-1">{projects.length}</div>
+          <div class="text-sm text-[var(--editor-comment)]">Projects</div>
+        </div>
+        <div class="card p-6 text-center">
+          <div class="text-3xl font-bold text-[var(--editor-accent)] mb-1">{allTech.length}</div>
+          <div class="text-sm text-[var(--editor-comment)]">Technologies</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {recentPosts.length > 0 && (
+    <section class="section bg-[var(--editor-bg)/50]" aria-labelledby="latest-posts">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-8">
+          <h2 id="latest-posts" class="text-2xl font-bold text-[var(--editor-fg)]">Latest Posts</h2>
+          <a href="/blog" class="text-sm text-[var(--editor-accent)] hover:underline flex items-center gap-1">
+            View all
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {recentPosts.map((post) => (
+            <BlogCard post={post} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {featuredProjects.length > 0 && (
+    <section class="section" aria-labelledby="featured-projects">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-8">
+          <h2 id="featured-projects" class="text-2xl font-bold text-[var(--editor-fg)]">Featured Projects</h2>
+          <a href="/projects" class="text-sm text-[var(--editor-accent)] hover:underline flex items-center gap-1">
+            View all
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredProjects.slice(0, 3).map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section bg-[var(--editor-bg)/50]" aria-labelledby="tech-stack">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="tech-stack" class="text-2xl font-bold text-[var(--editor-fg)] mb-8 text-center">Tech Stack</h2>
+      <div class="flex flex-wrap justify-center gap-2">
+        {allTech.map((tech) => (
+          <span class="tag bg-[var(--editor-accent)/10] text-[var(--editor-accent)]">{tech}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

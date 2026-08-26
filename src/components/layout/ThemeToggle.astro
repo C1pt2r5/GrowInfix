@@ -1,0 +1,121 @@
+---
+---
+
+<button
+  id="theme-toggle"
+  class="p-2 rounded-lg bg-[var(--button-secondary-bg)] text-[var(--button-secondary-fg)] hover:bg-[var(--editor-border)] transition-colors"
+  aria-label="Toggle theme"
+  title="Toggle theme (Ctrl+Shift+L)"
+>
+  <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+  </svg>
+  <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+  </svg>
+</button>
+
+<script>
+  function initThemeToggle() {
+    const toggle = document.getElementById('theme-toggle');
+    if (!toggle) return;
+
+    const html = document.documentElement;
+
+    function getTheme(): 'light' | 'dark' {
+      const stored = localStorage.getItem('theme');
+      if (stored === 'light' || stored === 'dark') return stored;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function applyTheme(theme: 'light' | 'dark') {
+      html.classList.remove('light', 'dark');
+      html.classList.add(theme);
+      localStorage.setItem('theme', theme);
+    }
+
+    function toggleTheme() {
+      const current = html.classList.contains('dark') ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    }
+
+    applyTheme(getTheme());
+
+    toggle.addEventListener('click', toggleTheme);
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) {
+        applyTheme(e.matches ? 'dark' : 'light');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key === 'L') {
+        e.preventDefault();
+        toggleTheme();
+      }
+    });
+  }
+
+  if (typeof window !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', initThemeToggle);
+    document.addEventListener('astro:after-swap', initThemeToggle);
+  }
+</script>
+
+<style>
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+      --editor-bg: #1e1e1e;
+      --editor-fg: #d4d4d4;
+      --editor-border: #3c3c3c;
+      --editor-accent: #007acc;
+      --editor-comment: #6a9955;
+      --editor-keyword: #c586c0;
+      --editor-string: #ce9178;
+      --editor-number: #b5cea8;
+      --editor-function: #dcdcaa;
+      --editor-class: #4ec9b0;
+      --editor-tag: #569cd6;
+      --editor-attr: #9cdcfe;
+      --sidebar-bg: #252526;
+      --sidebar-border: #3c3c3c;
+      --card-bg: #2d2d2d;
+      --card-border: #3c3c3c;
+      --button-primary-bg: #0e639c;
+      --button-primary-fg: #ffffff;
+      --button-secondary-bg: #3c3c3c;
+      --button-secondary-fg: #d4d4d4;
+      --input-bg: #3c3c3c;
+      --input-border: #3c3c3c;
+      --input-focus: #007acc;
+    }
+  }
+
+  :root.light {
+    --editor-bg: #ffffff;
+    --editor-fg: #24292f;
+    --editor-border: #d0d7de;
+    --editor-accent: #0969da;
+    --editor-comment: #6a737d;
+    --editor-keyword: #cf222e;
+    --editor-string: #1a7f37;
+    --editor-number: #0550ae;
+    --editor-function: #8250df;
+    --editor-class: #953800;
+    --editor-tag: #cf222e;
+    --editor-attr: #953800;
+    --sidebar-bg: #f6f8fa;
+    --sidebar-border: #d0d7de;
+    --card-bg: #ffffff;
+    --card-border: #d0d7de;
+    --button-primary-bg: #0969da;
+    --button-primary-fg: #ffffff;
+    --button-secondary-bg: #f3f4f6;
+    --button-secondary-fg: #1f2937;
+    --input-bg: #ffffff;
+    --input-border: #d0d7de;
+    --input-focus: #0969da;
+  }
+</style>

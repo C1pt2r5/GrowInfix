@@ -1,0 +1,69 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+  speed?: number;
+  delay?: number;
+  cursor?: boolean;
+}
+
+const { text, class: className = '', speed = 50, delay = 0, cursor = true } = Astro.props;
+---
+
+<script>
+  function initTypewriter() {
+    const elements = document.querySelectorAll('.typewriter-text');
+    elements.forEach((el) => {
+      const text = el.getAttribute('data-text') || '';
+      const speed = parseInt(el.getAttribute('data-speed') || '50');
+      const delay = parseInt(el.getAttribute('data-delay') || '0');
+      const showCursor = el.getAttribute('data-cursor') !== 'false';
+
+      let i = 0;
+      el.textContent = '';
+
+      const type = () => {
+        if (i < text.length) {
+          el.textContent += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        } else if (showCursor) {
+          el.classList.add('cursor-blink');
+        }
+      };
+
+      setTimeout(type, delay);
+    });
+  }
+
+  if (typeof window !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', initTypewriter);
+    document.addEventListener('astro:after-swap', initTypewriter);
+  }
+</script>
+
+<span
+  class={`typewriter-text inline-block ${className}`}
+  data-text={text}
+  data-speed={speed}
+  data-delay={delay}
+  data-cursor={cursor}
+  aria-label={text}
+></span>
+
+<style>
+  .typewriter-text {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid var(--editor-accent);
+  }
+
+  .typewriter-text.cursor-blink {
+    animation: cursor-blink 1s step-end infinite;
+  }
+
+  @keyframes cursor-blink {
+    0%, 100% { border-color: var(--editor-accent); }
+    50% { border-color: transparent; }
+  }
+</style>

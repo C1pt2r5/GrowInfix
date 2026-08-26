@@ -1,0 +1,16 @@
+---
+import MainLayout from '../components/layout/MainLayout.astro';
+import { siteConfig } from '../config/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  children: any;
+}
+
+const { title, description, children } = Astro.props;
+---
+
+<MainLayout title={title} description={description || siteConfig.description}>
+  {children}
+</MainLayout>

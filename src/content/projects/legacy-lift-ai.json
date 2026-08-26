@@ -1,0 +1,12 @@
+{
+  "title": "LegacyLift AI - Automated Legacy Application Modernization",
+  "description": "Enterprise SaaS platform for automated legacy application modernization using AI agents. Features comprehensive architecture documentation, deployment guides, compliance frameworks (GDPR, SOC 2, HIPAA, ISO 27001), and field-level encryption with per-tenant key management.",
+  "longDescription": "<p><strong>LegacyLift AI</strong> is an enterprise-grade platform that automates the modernization of legacy applications using AI agents. The platform provides a complete framework for analyzing, transforming, and migrating legacy codebases to modern architectures.</p><h3>Platform Capabilities</h3><ul><li><strong>AI-Driven Analysis:</strong> Multi-agent system for code analysis, dependency mapping, and modernization planning</li><li><strong>Field-Level Encryption:</strong> AES-256-GCM encryption with HKDF key derivation, per-tenant key management with Redis caching (5min TTL), and KMS provider support</li><li><strong>PII Protection:</strong> Automatic PII detection, masking, anonymization, and validation with <code>@PIIEndpoint()</code> decorator for request/response handling</li><li><strong>Compliance Ready:</strong> Built-in frameworks for GDPR, SOC 2, HIPAA, and ISO 27001 with audit evidence collection</li><li><strong>Production Architecture:</strong> Comprehensive system design including component descriptions, data flows, network topology, monitoring, CI/CD, security, and HA design</li></ul><h3>Documentation & Operations</h3><p>The repository includes extensive documentation covering deployment guides (Docker, Kubernetes, CI/CD), performance optimization, cost optimization, horizontal scaling with HPA policies, backup policies, disaster recovery plans, and encryption module specifications.</p><h3>Technology Stack</h3><p>Backend: NestJS + TypeScript<br>Encryption: AES-256-GCM, HKDF, Redis, KMS integration<br>Infrastructure: Docker, Kubernetes, Terraform<br>Compliance: GDPR, SOC 2, HIPAA, ISO 27001 frameworks</p>",
+  "tech": ["NestJS", "TypeScript", "AI Agents", "Kubernetes", "Docker", "PostgreSQL", "Redis", "AES-256", "GDPR", "SOC 2", "HIPAA", "ISO 27001"],
+  "github": "https://github.com/vaibhav-kuma/legacy-lift-ai",
+  "demo": "https://app.legacylift.ai",
+  "featured": true,
+  "thumbnail": "/images/projects/legacy-lift-ai.jpg",
+  "startDate": "2024-05-01",
+  "endDate": "2024-12-01"
+}

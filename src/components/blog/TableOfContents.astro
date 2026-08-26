@@ -1,0 +1,80 @@
+---
+interface Props {
+  items: { id: string; text: string; level: number }[];
+}
+
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+<aside class="table-of-contents sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto hidden lg:block">
+  <nav aria-label="Table of contents">
+    <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--editor-comment)] mb-3 px-2">On this page</h3>
+    <ul class="space-y-1.5">
+      {items.map((item) => (
+        <li class={`toc-item level-${item.level}`}>
+          <a href={`#${item.id}`} class="toc-link block px-2 py-1 text-sm text-[var(--editor-fg)] hover:text-[var(--editor-accent)] transition-colors rounded border-l-2 border-transparent hover:border-[var(--editor-accent)]">
+            {item.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</aside>
+)}
+
+<script>
+  function initToc() {
+    const links = document.querySelectorAll('.toc-link');
+    const headings = document.querySelectorAll('h2[id], h3[id], h4[id]');
+
+    if (!headings.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.getAttribute('id');
+          const link = document.querySelector(`.toc-link[href="#${id}"]`);
+          if (link) {
+            if (entry.isIntersecting) {
+              document.querySelectorAll('.toc-link').forEach((l) => l.classList.remove('active'));
+              link.classList.add('active');
+            }
+          }
+        });
+      },
+      { rootMargin: '-100px 0px -66%' }
+    );
+
+    headings.forEach((heading) => observer.observe(heading));
+  }
+
+  if (typeof window !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', initToc);
+    document.addEventListener('astro:after-swap', initToc);
+  }
+</script>
+
+<style>
+  .toc-link {
+    @apply relative;
+  }
+
+  .toc-link.active {
+    @apply text-[var(--editor-accent)] border-l-[var(--editor-accent)];
+  }
+
+  .toc-link.active::before {
+    content: '';
+    @apply absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[var(--editor-accent)];
+    margin-left: -4px;
+  }
+
+  .toc-item.level-3 {
+    @apply pl-4;
+  }
+
+  .toc-item.level-4 {
+    @apply pl-8;
+  }
+</style>

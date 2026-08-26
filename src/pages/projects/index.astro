@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import ProjectCard from '../../components/projects/ProjectCard.astro';
+import Tag from '../../components/ui/Tag.astro';
+import Button from '../../components/ui/Button.astro';
+import { getAllTech, getAllTechSlugs, getFeaturedProjects, getProjectsByTech, slugify } from '../../utils/content';
+import { siteConfig } from '../../config/site';
+
+const allProjects = await getCollection('projects');
+const featuredProjects = getFeaturedProjects(allProjects);
+const regularProjects = allProjects.filter((p) => !p.data.featured);
+const allTechEntries = getAllTechSlugs(allProjects);
+const allTech = allTechEntries.map(t => t.name);
+const currentTechSlug = Astro.params?.tech;
+const currentTechEntry = allTechEntries.find(t => t.slug === currentTechSlug);
+const currentTech = currentTechEntry?.name;
+
+const projects = currentTech
+  ? getProjectsByTech(allProjects, currentTech)
+  : allProjects;
+---
+
+<BaseLayout
+  title={currentTech ? `Projects using ${currentTech} | ${siteConfig.name}` : `Projects | ${siteConfig.name}`}
+  description={currentTech ? `Projects built with ${currentTech}` : `${allProjects.length} engineering projects and counting`}
+>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <header class="mb-12">
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--editor-fg)] mb-4">
+        {currentTech ? `Tech: ${currentTech}` : 'Projects'}
+      </h1>
+      <p class="text-[var(--editor-comment)] max-w-2xl">
+        {currentTech
+          ? `Showing ${projects.length} project${projects.length !== 1 ? 's' : ''} using ${currentTech}`
+          : `A collection of ${allProjects.length} projects spanning embedded systems, web development, and more`}
+      </p>
+    </header>
+
+    {featuredProjects.length > 0 && !currentTech && (
+      <section class="mb-12" aria-labelledby="featured-projects">
+        <h2 id="featured-projects" class="text-xl font-semibold text-[var(--editor-fg)] mb-6">Featured</h2>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredProjects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </section>
+    )}
+
+    {!currentTech && allTechEntries.length > 0 && (
+      <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter by technology">
+        <Button
+          variant={!currentTech ? 'primary' : 'ghost'}
+          href="/projects"
+          size="sm"
+          class="whitespace-nowrap"
+        >
+          All
+        </Button>
+        {allTechEntries.map(({ slug, name }) => (
+          <Button
+            variant={currentTechSlug === slug ? 'primary' : 'ghost'}
+            href={`/projects/${slug}`}
+            size="sm"
+            class="whitespace-nowrap"
+          >
+            {name}
+          </Button>
+        ))}
+      </div>
+    )}
+
+    <section aria-labelledby={currentTech ? 'filtered-projects' : 'all-projects'}>
+      <h2 id={currentTech ? 'filtered-projects' : 'all-projects'} class="text-xl font-semibold text-[var(--editor-fg)] mb-6">
+        {currentTech ? `Projects using ${currentTech}` : 'All Projects'}
+      </h2>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+
+      {projects.length === 0 && (
+        <div class="text-center py-12">
+          <p class="text-[var(--editor-comment)]">No projects found.</p>
+        </div>
+      )}
+    </section>
+  </div>
+</BaseLayout>

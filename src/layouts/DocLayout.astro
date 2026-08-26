@@ -1,0 +1,47 @@
+---
+import MainLayout from './BaseLayout.astro';
+import DocSidebar from '../components/docs/DocSidebar.astro';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  title: string;
+  description?: string;
+  doc: any;
+  children: any;
+}
+
+const { title, description, doc, children } = Astro.props;
+const allDocs = await getCollection('docs');
+const sortedDocs = allDocs.sort((a, b) => a.data.sidebar_position - b.data.sidebar_position);
+
+function buildSidebarItems(docs: any[], currentSlug: string) {
+  return docs.map((d) => ({
+    title: d.data.title,
+    href: `/docs/${d.slug}`,
+    active: d.slug === currentSlug,
+  }));
+}
+
+const sidebarItems = buildSidebarItems(sortedDocs, doc.slug);
+---
+
+<MainLayout title={title} description={description || doc.data.description}>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="grid lg:grid-cols-12 gap-8">
+      <aside class="lg:col-span-3 hidden lg:block">
+        <DocSidebar items={sidebarItems} />
+      </aside>
+      <main class="lg:col-span-9 prose prose-lg max-w-none">
+        <article>
+          <header class="mb-8">
+            <h1 class="text-3xl font-bold text-[var(--editor-fg)]">{title}</h1>
+            <p class="text-[var(--editor-comment)] mt-2">{doc.data.description}</p>
+          </header>
+          <div class="doc-content" set:html={doc.rendered?.html || ''}>
+            {children}
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+</MainLayout>

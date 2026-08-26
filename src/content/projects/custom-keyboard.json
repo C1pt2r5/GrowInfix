@@ -1,0 +1,11 @@
+{
+  "title": "Custom Mechanical Keyboard - 60% Layout",
+  "description": "A fully custom 60% mechanical keyboard with hot-swap sockets, per-key RGB, and QMK firmware.",
+  "longDescription": "<p>Designed and built a custom mechanical keyboard from scratch, including PCB design in KiCad, case design in Fusion 360, and QMK firmware configuration.</p><p>Key features:</p><ul><li>60% layout with ANSI/ISO support</li><li>Hot-swap Kailh sockets for switch experimentation</li><li>Per-key RGB (WS2812B) with QMK RGBLIGHT</li><li>USB-C with ESD protection</li><li>Acrylic sandwich case with brass standoffs</li><li>Open source hardware (KiCad files on GitHub)</li></ul>",
+  "tech": ["KiCad", "QMK", "C", "PCB Design", "Fusion 360", "Electronics"],
+  "github": "https://github.com/yourusername/custom-keyboard",
+  "featured": true,
+  "thumbnail": "/images/projects/keyboard.jpg",
+  "startDate": "2023-11-01",
+  "endDate": "2024-02-20"
+}

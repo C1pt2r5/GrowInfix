@@ -1,0 +1,121 @@
+---
+interface Props {
+  code: string;
+  language?: string;
+  filename?: string;
+  highlightLines?: number[];
+  showLineNumbers?: boolean;
+  class?: string;
+}
+
+const {
+  code,
+  language = 'text',
+  filename,
+  highlightLines = [],
+  showLineNumbers = true,
+  class: className = '',
+} = Astro.props;
+
+const lines = code.split('\n');
+---
+
+<div class={`code-block-wrapper ${className}`}>
+  {filename && (
+    <div class="code-block-header">
+      <div class="code-block-dots">
+        <span class="dot close"></span>
+        <span class="dot minimize"></span>
+        <span class="dot maximize"></span>
+      </div>
+      <span class="code-block-filename">{filename}</span>
+      {language && <span class="code-block-language">{language}</span>}
+    </div>
+  )}
+  <div class="code-block-content">
+    {showLineNumbers && (
+      <div class="code-line-numbers" aria-hidden="true">
+        {lines.map((_, i) => (
+          <span class={highlightLines.includes(i + 1) ? 'highlight' : ''}>{i + 1}</span>
+        ))}
+      </div>
+    )}
+    <pre class="code-pre"><code class={`language-${language}`} data-line-numbers>
+      {lines.map((line, i) => (
+        <span class={`code-line ${highlightLines.includes(i + 1) ? 'highlight' : ''}`}>{line}</span>
+      ))}
+    </code></pre>
+  </div>
+</div>
+
+<style>
+  .code-block-wrapper {
+    @apply bg-[var(--editor-bg)] border border-[var(--editor-border)] rounded-lg overflow-hidden font-mono text-sm;
+  }
+
+  .code-block-header {
+    @apply flex items-center gap-2 px-4 py-2 bg-[var(--editor-border)] border-b border-[var(--editor-border)];
+  }
+
+  .code-block-dots {
+    @apply flex gap-1.5;
+  }
+
+  .dot {
+    @apply w-3 h-3 rounded-full;
+  }
+
+  .dot.close { @apply bg-red-500; }
+  .dot.minimize { @apply bg-yellow-500; }
+  .dot.maximize { @apply bg-green-500; }
+
+  .code-block-filename {
+    @apply text-[var(--editor-comment)] text-xs font-medium ml-auto;
+  }
+
+  .code-block-language {
+    @apply text-[var(--editor-comment)] text-xs px-2 py-0.5 rounded bg-[var(--editor-bg)];
+  }
+
+  .code-block-content {
+    @apply flex overflow-x-auto;
+  }
+
+  .code-line-numbers {
+    @apply select-none text-[var(--editor-comment)] px-3 py-2 border-r border-[var(--editor-border)] bg-[var(--editor-border)/50];
+    user-select: none;
+    min-width: 3rem;
+    text-align: right;
+  }
+
+  .code-line-numbers span {
+    @apply block leading-relaxed;
+  }
+
+  .code-line-numbers .highlight {
+    @apply text-[var(--editor-accent)] font-medium;
+  }
+
+  .code-pre {
+    @apply m-0 p-4 flex-1 min-w-0;
+    tab-size: 2;
+  }
+
+  .code-pre code {
+    @apply block;
+  }
+
+  .code-line {
+    @apply block leading-relaxed;
+  }
+
+  .code-line.highlight {
+    @apply bg-[var(--editor-accent)/10] relative;
+  }
+
+  .code-line.highlight::before {
+    content: '';
+    @apply absolute left-0 top-0 bottom-0 w-1 bg-[var(--editor-accent)];
+    margin-left: -4px;
+  }
+</style>
