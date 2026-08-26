@@ -7,7 +7,7 @@ interface Props {
   disabled?: boolean;
   class?: string;
   type?: 'button' | 'submit' | 'reset';
-  onClick?: () => void;
+  onclick?: () => void;
 }
 
 const {
@@ -18,26 +18,26 @@ const {
   disabled = false,
   class: className = '',
   type = 'button',
-  onClick,
+  onclick,
 } = Astro.props;
 
 const variantClasses = {
   primary: 'btn-primary',
   secondary: 'btn-secondary',
   ghost: 'btn-ghost',
-};
+} as const;
 
 const sizeClasses = {
   sm: 'px-3 py-1.5 text-sm',
   md: 'px-4 py-2 text-base',
   lg: 'px-6 py-3 text-lg',
-};
+} as const;
 ---
 
 {href ? (
   <a
     href={href}
-    class={`btn ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+    class={`btn ${variantClasses[variant as keyof typeof variantClasses]} ${sizeClasses[size as keyof typeof sizeClasses]} ${className}`}
     aria-disabled={disabled}
     tabindex={disabled ? -1 : undefined}
   >
@@ -46,17 +46,10 @@ const sizeClasses = {
 ) : (
   <button
     type={type}
-    class={`btn ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+    class={`btn ${variantClasses[variant as keyof typeof variantClasses]} ${sizeClasses[size as keyof typeof sizeClasses]} ${className}`}
     disabled={disabled}
-    onclick={onClick}
+    onclick={onclick as any}
   >
     {children}
   </button>
 )}
-
-<style>
-  .btn:disabled,
-  .btn[aria-disabled="true"] {
-    @apply opacity-50 cursor-not-allowed;
-  }
-</style>

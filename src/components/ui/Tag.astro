@@ -4,10 +4,10 @@ interface Props {
   href?: string;
   class?: string;
   removable?: boolean;
-  onRemove?: () => void;
+  onremove?: () => void;
 }
 
-const { label, href, class: className = '', removable = false, onRemove } = Astro.props;
+const { label, href, class: className = '', removable = false, onremove } = Astro.props;
 ---
 
 {href ? (
@@ -16,7 +16,7 @@ const { label, href, class: className = '', removable = false, onRemove } = Astr
     {removable && (
       <button
         class="ml-1.5 p-0.5 rounded hover:bg-[var(--editor-fg)/20] transition-colors"
-        onclick={onRemove}
+        onclick={onremove as any}
         aria-label={`Remove ${label}`}
       >
         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -31,7 +31,7 @@ const { label, href, class: className = '', removable = false, onRemove } = Astr
     {removable && (
       <button
         class="ml-1.5 p-0.5 rounded hover:bg-[var(--editor-fg)/20] transition-colors"
-        onclick={onRemove}
+        onclick={onremove as any}
         aria-label={`Remove ${label}`}
       >
         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">

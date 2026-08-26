@@ -1,16 +1,49 @@
 ---
-import MainLayout from '../components/layout/MainLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
 import { siteConfig } from '../config/site';
 
 interface Props {
   title: string;
   description?: string;
-  children: any;
+  ogImage?: string;
 }
 
-const { title, description, children } = Astro.props;
+const { title, description, ogImage } = Astro.props;
 ---
 
-<MainLayout title={title} description={description || siteConfig.description}>
-  {children}
-</MainLayout>
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title === siteConfig.name ? title : `${title} | ${siteConfig.name}`}</title>
+    <meta name="description" content={description || siteConfig.description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, siteConfig.url).toString()} />
+    <link rel="alternate" type="application/rss+xml" title={siteConfig.name} href="/rss.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={title === siteConfig.name ? title : `${title} | ${siteConfig.name}`} />
+    <meta property="og:description" content={description || siteConfig.description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, siteConfig.url).toString()} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, siteConfig.url).toString()} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title === siteConfig.name ? title : `${title} | ${siteConfig.name}`} />
+    <meta name="twitter:description" content={description || siteConfig.description} />
+    {ogImage && <meta name="twitter:image" content={new URL(ogImage, siteConfig.url).toString()} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="flex flex-col min-h-screen bg-[var(--editor-bg)] text-[var(--editor-fg)] antialiased">
+    <Header />
+    <main class="flex-1" id="main-content">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,7 +1,9 @@
 ---
-import MainLayout from './BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
 import DocSidebar from '../components/docs/DocSidebar.astro';
 import { getCollection } from 'astro:content';
+import { siteConfig } from '../config/site';
 
 interface Props {
   title: string;
@@ -23,25 +25,62 @@ function buildSidebarItems(docs: any[], currentSlug: string) {
 }
 
 const sidebarItems = buildSidebarItems(sortedDocs, doc.slug);
+
+const pageTitle = title === siteConfig.name ? title : `${title} | ${siteConfig.name}`;
+const url = Astro.url.pathname;
+const fullUrl = new URL(url, siteConfig.url).toString();
+const ogImageUrl = doc.data.cover ? new URL(doc.data.cover, siteConfig.url).toString() : undefined;
 ---
 
-<MainLayout title={title} description={description || doc.data.description}>
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <div class="grid lg:grid-cols-12 gap-8">
-      <aside class="lg:col-span-3 hidden lg:block">
-        <DocSidebar items={sidebarItems} />
-      </aside>
-      <main class="lg:col-span-9 prose prose-lg max-w-none">
-        <article>
-          <header class="mb-8">
-            <h1 class="text-3xl font-bold text-[var(--editor-fg)]">{title}</h1>
-            <p class="text-[var(--editor-comment)] mt-2">{doc.data.description}</p>
-          </header>
-          <div class="doc-content" set:html={doc.rendered?.html || ''}>
-            {children}
-          </div>
-        </article>
-      </main>
-    </div>
-  </div>
-</MainLayout>
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description || doc.data.description} />
+    <link rel="canonical" href={fullUrl} />
+    <link rel="alternate" type="application/rss+xml" title={siteConfig.name} href="/rss.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description || doc.data.description} />
+    <meta property="og:url" content={fullUrl} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description || doc.data.description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="flex flex-col min-h-screen bg-[var(--editor-bg)] text-[var(--editor-fg)] antialiased">
+    <Header />
+    <main class="flex-1" id="main-content">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid lg:grid-cols-12 gap-8">
+          <aside class="lg:col-span-3 hidden lg:block">
+            <DocSidebar items={sidebarItems} />
+          </aside>
+          <main class="lg:col-span-9 prose prose-lg max-w-none">
+            <article>
+              <header class="mb-8">
+                <h1 class="text-3xl font-bold text-[var(--editor-fg)]">{title}</h1>
+                <p class="text-[var(--editor-comment)] mt-2">{doc.data.description}</p>
+              </header>
+              <div class="doc-content" set:html={doc.rendered?.html || ''}>
+                {children}
+              </div>
+            </article>
+          </main>
+        </div>
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>

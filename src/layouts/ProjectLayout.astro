@@ -1,72 +1,110 @@
 ---
-import MainLayout from './BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
 import Tag from '../components/ui/Tag.astro';
+import { siteConfig } from '../config/site';
 
 interface Props {
   title: string;
   description?: string;
   project: any;
-  children: any;
 }
 
-const { title, description, project, children } = Astro.props;
+const { title, description, project } = Astro.props;
 const { title: projectTitle, description: projectDescription, tech, github, demo, longDescription, thumbnail, startDate, endDate } = project.data;
+
+const pageTitle = title === siteConfig.name ? title : `${title} | ${siteConfig.name}`;
+const url = Astro.url.pathname;
+const fullUrl = new URL(url, siteConfig.url).toString();
+const ogImageUrl = thumbnail ? new URL(thumbnail, siteConfig.url).toString() : undefined;
 ---
 
-<MainLayout title={title} description={description || projectDescription} ogImage={thumbnail}>
-  <article class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-4xl">
-    <header class="mb-12">
-      {thumbnail && (
-        <div class="project-hero -mx-6 -mt-6 mb-8 rounded-2xl overflow-hidden aspect-video">
-          <img src={thumbnail} alt="" class="w-full h-full object-cover" />
-        </div>
-      )}
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
-        <div>
-          <h1 class="text-3xl sm:text-4xl font-bold text-[var(--editor-fg)]">{projectTitle}</h1>
-          <p class="text-[var(--editor-comment)] mt-2 text-lg">{projectDescription}</p>
-        </div>
-        <div class="flex items-center gap-4 text-sm text-[var(--editor-comment)]">
-          <time datetime={startDate.toISOString()}>{startDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</time>
-          {endDate && <span>– {endDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</span>}
-          {!endDate && <span>– Present</span>}
-        </div>
-      </div>
-      <div class="flex flex-wrap gap-2 mb-6">
-        {tech.map((t: string) => (
-          <Tag label={t} class="bg-[var(--editor-accent)/10] text-[var(--editor-accent)]" />
-        ))}
-      </div>
-      <div class="flex flex-wrap gap-3">
-        {github && (
-          <a href={github} target="_blank" rel="noopener noreferrer" class="btn btn-secondary flex items-center gap-2">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-            View Code
-          </a>
-        )}
-        {demo && (
-          <a href={demo} target="_blank" rel="noopener noreferrer" class="btn btn-primary flex items-center gap-2">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-            Live Demo
-          </a>
-        )}
-      </div>
-    </header>
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description || projectDescription} />
+    <link rel="canonical" href={fullUrl} />
+    <link rel="alternate" type="application/rss+xml" title={siteConfig.name} href="/rss.xml" />
 
-    {longDescription && (
-      <section class="prose prose-lg max-w-none">
-        <h2 class="text-2xl font-bold text-[var(--editor-fg)] mb-4">Overview</h2>
-        <div set:html={longDescription} />
-      </section>
-    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description || projectDescription} />
+    <meta property="og:url" content={fullUrl} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
 
-    <section class="mt-12">
-      <h2 class="text-2xl font-bold text-[var(--editor-fg)] mb-4">Tech Stack</h2>
-      <div class="flex flex-wrap gap-2">
-        {tech.map((t: string) => (
-          <Tag label={t} class="bg-[var(--editor-border)]" />
-        ))}
-      </div>
-    </section>
-  </article>
-</MainLayout>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description || projectDescription} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="flex flex-col min-h-screen bg-[var(--editor-bg)] text-[var(--editor-fg)] antialiased">
+    <Header />
+    <main class="flex-1" id="main-content">
+      <article class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-4xl">
+        <header class="mb-12">
+          {thumbnail && (
+            <div class="project-hero -mx-6 -mt-6 mb-8 rounded-2xl overflow-hidden aspect-video">
+              <img src={thumbnail} alt="" class="w-full h-full object-cover" />
+            </div>
+          )}
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+            <div>
+              <h1 class="text-3xl sm:text-4xl font-bold text-[var(--editor-fg)]">{projectTitle}</h1>
+              <p class="text-[var(--editor-comment)] mt-2 text-lg">{projectDescription}</p>
+            </div>
+            <div class="flex items-center gap-4 text-sm text-[var(--editor-comment)]">
+              <time datetime={startDate.toISOString()}>{startDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</time>
+              {endDate && <span>– {endDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</span>}
+              {!endDate && <span>– Present</span>}
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mb-6">
+            {tech.map((t: string) => (
+              <Tag label={t} class="bg-[var(--editor-accent)/10] text-[var(--editor-accent)]" />
+            ))}
+          </div>
+          <div class="flex flex-wrap gap-3">
+            {github && (
+              <a href={github} target="_blank" rel="noopener noreferrer" class="btn btn-secondary flex items-center gap-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                View Code
+              </a>
+            )}
+            {demo && (
+              <a href={demo} target="_blank" rel="noopener noreferrer" class="btn btn-primary flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                Live Demo
+              </a>
+            )}
+          </div>
+        </header>
+
+        {longDescription && (
+          <section class="prose prose-lg max-w-none">
+            <h2 class="text-2xl font-bold text-[var(--editor-fg)] mb-4">Overview</h2>
+            <div set:html={longDescription} />
+          </section>
+        )}
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold text-[var(--editor-fg)] mb-4">Tech Stack</h2>
+          <div class="flex flex-wrap gap-2">
+            {tech.map((t: string) => (
+              <Tag label={t} class="bg-[var(--editor-border)]" />
+            ))}
+          </div>
+        </section>
+      </article>
+    </main>
+    <Footer />
+  </body>
+</html>

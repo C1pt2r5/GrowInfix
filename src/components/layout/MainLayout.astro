@@ -1,6 +1,6 @@
 ---
-import Header from './Header.astro';
-import Footer from './Footer.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
 import { siteConfig } from '../../config/site';
 
 interface Props {
@@ -62,10 +62,5 @@ const ogImageUrl = ogImage ? new URL(ogImage, siteConfig.url).toString() : undef
       {children}
     </main>
     <Footer />
-    <script is:inline>
-      document.addEventListener('astro:after-swap', () => {
-        window.scrollTo(0, 0);
-      });
-    </script>
   </body>
 </html>
